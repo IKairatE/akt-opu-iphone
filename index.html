@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#145a50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Акт ОПУ">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Акт обследования ОПУ</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17212b;background:#f3f5f6}
+*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{background:#145a50;color:white;padding:18px 16px 16px;position:sticky;top:0;z-index:2}
+h1{font-size:20px;margin:0 0 4px}header p{font-size:13px;margin:0;opacity:.9}
+main{max-width:760px;margin:auto;padding:14px}
+section{background:white;border-radius:14px;padding:16px;margin:0 0 12px;box-shadow:0 1px 4px #0000000d}
+h2{font-size:17px;margin:0 0 12px;color:#145a50}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 5px}
+input,textarea,select{width:100%;font:16px -apple-system,BlinkMacSystemFont,sans-serif;padding:11px;border:1px solid #cbd3d8;border-radius:9px;background:white;color:#17212b}
+textarea{min-height:72px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
+.checks label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400}
+.checks input{width:auto;min-height:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border:1px solid #9ba6ac;padding:5px;text-align:left}
+td input{padding:7px 4px;border:0;border-radius:0;font-size:13px;min-width:55px}
+th{background:#eef3f2;font-weight:600}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 24px}
+button{border:0;border-radius:11px;padding:14px 10px;font-size:15px;font-weight:700;background:#145a50;color:white}
+button.secondary{background:#e4eeec;color:#145a50}
+.hint{font-size:12px;color:#64727a;line-height:1.45}
+.signature{border:1px dashed #9ba6ac;border-radius:10px;touch-action:none;width:100%;height:120px;background:#fff}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.table-wrap{overflow-x:auto}table{min-width:680px}}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ body{background:white}header,.actions,.hint,.screen-only{display:none!important}
+ main{padding:0;max-width:none}section{box-shadow:none;border-radius:0;padding:7px 0;margin:0;border-bottom:1px solid #ddd;break-inside:avoid}
+ h2{font-size:14px;margin-bottom:6px}label{font-size:10px;margin:5px 0 2px}
+ input,textarea,select{font-size:11px;padding:4px;border:0;border-bottom:1px solid #555;border-radius:0}
+ textarea{min-height:36px}.checks label{font-size:10px}
+ table{font-size:9px}th,td{padding:3px}td input{font-size:9px;padding:2px}
+ .signature{height:55px;border:1px solid #888}
+}
+</style>
+</head>
+<body>
+<header><h1>Акт обследования ОПУ</h1><p>Заполните поля, затем сформируйте PDF и отправьте его</p></header>
+<main>
+<section>
+<h2>Основные сведения</h2>
+<div class="grid">
+<div><label>Дата обследования</label><input id="date" type="date"></div>
+<div><label>Город</label><input value="г. Алматы"></div>
+</div>
+<label>ФИО представителя ГКП «Алматы Су»</label><input>
+<label>Наименование (орган управления МЖД)</label><input>
+<label>Адрес объекта</label><input>
+<div class="grid"><div><label>№ договора</label><input></div><div><label>Подъезд</label><input></div></div>
+<label>ФИО хранителя ключей</label><input>
+<div class="grid"><div><label>№ телефона хранителя ключей</label><input type="tel"></div><div><label>Адрес хранителя ключей</label><input></div></div>
+</section>
+<section>
+<h2>Сведения о приборах учёта</h2>
+<p class="hint">Заполните строки таблицы. При необходимости можно оставить пустые ячейки.</p>
+<div class="table-wrap"><table><thead><tr><th>Диапазон охвата квартир в доме</th><th>Марка ПУ</th><th>Ду, мм</th><th>Заводской №</th><th>Показания, м³</th><th>Год изготовления</th><th>№ пломбы на узле учёта</th><th>Класс точности</th></tr></thead>
+<tbody id="meters"><tr><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr><tr><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr></tbody></table></div>
+</section>
+<section>
+<h2>Результаты обследования</h2>
+<label>Наличие пломбы/лейбла поверителя</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div>
+<div class="grid"><div><label>№ пломбы</label><input></div><div><label>Квартал/год поверки</label><input></div></div>
+<label>Тип ДСП</label><div class="checks"><label><input type="checkbox"> Модем</label></div><label>№ / техническое состояние</label><input>
+<label>Место установки ПУ</label><div class="checks"><label><input type="checkbox"> На врезке</label><label><input type="checkbox"> Промеж. колодец</label><label><input type="checkbox"> В подвале</label><label><input type="checkbox"> Другое</label></div><input placeholder="Укажите другое место (если применимо)">
+<label>Пространственное положение ПУ</label><div class="checks"><label><input type="checkbox"> Горизонтально</label><label><input type="checkbox"> Вертикально</label><label><input type="checkbox"> Наклонно</label></div>
+<label>Соблюдены прямые участки</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div>
+<label>Наличие обводной линии</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div>
+<div class="grid"><div><label>Ду</label><input></div><div><label>Техническое состояние / № пломбы</label><input></div></div>
+<label>Наличие З/А (задвижек, кранов) до ПУ</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div><label>Техническое состояние</label><input>
+<label>Наличие З/А после ПУ</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div><label>Техническое состояние</label><input>
+<label>Наличие фильтра тонкой очистки</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div><label>Техническое состояние</label><input>
+<label>Состояние подвального помещения</label><textarea></textarea>
+<label>Наличие врезок после ОПУ на полив: кол-во / из них с ПУ</label><input>
+<label>На встроенные помещения: кол-во / из них с ПУ / договора субабонентов</label><input>
+<label>Общее техническое состояние труб</label><textarea rows="3"></textarea>
+</section>
+<section>
+<h2>Подписи</h2>
+<label>Подпись представителя ГКП «Алматы Су»</label><canvas class="signature" id="sig1"></canvas><button type="button" class="secondary screen-only" onclick="clearSig('sig1')">Очистить подпись</button>
+<label>Представитель потребителя (ФИО)</label><input>
+<label>Подпись представителя потребителя</label><canvas class="signature" id="sig2"></canvas><button type="button" class="secondary screen-only" onclick="clearSig('sig2')">Очистить подпись</button>
+</section>
+<div class="actions">
+<button onclick="window.print()">Сформировать PDF</button>
+<button class="secondary" onclick="shareAct()">Отправить / поделиться</button>
+</div>
+<p class="hint">Для PDF нажмите «Сформировать PDF», затем в окне печати iPhone откройте предварительный просмотр и сохраните документ в «Файлы». Для отправки используйте «Поделиться» и выберите WhatsApp. В этой версии данные не сохраняются после закрытия страницы.</p>
+</main>
+<script>
+document.getElementById('date').valueAsDate=new Date();
+function clearSig(id){const c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function setupSig(c){const ctx=c.getContext('2d');function resize(){const r=c.getBoundingClientRect();const d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.scale(d,d);ctx.lineWidth=2;ctx.lineCap='round';ctx.strokeStyle='#17212b'}resize();let down=false;function pos(e){const r=c.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);let p=pos(e);ctx.beginPath();ctx.moveTo(...p)});c.addEventListener('pointermove',e=>{if(!down)return;ctx.lineTo(...pos(e));ctx.stroke()});['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>down=false))}
+setupSig(document.getElementById('sig1'));setupSig(document.getElementById('sig2'));
+async function shareAct(){if(navigator.share){try{await navigator.share({title:'Акт обследования ОПУ',text:'Заполненный акт обследования ОПУ'});return}catch(e){}}alert('Сначала сформируйте PDF через кнопку «Сформировать PDF», затем откройте файл и отправьте его через меню «Поделиться» в WhatsApp.')}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
+</script>
+</body></html>

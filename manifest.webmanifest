@@ -1,0 +1,9 @@
+{
+  "name": "Акт обследования ОПУ",
+  "short_name": "Акт ОПУ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f6",
+  "theme_color": "#145a50",
+  "icons": []
+}
