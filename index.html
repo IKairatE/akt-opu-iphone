@@ -10,100 +10,147 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Акт обследования ОПУ</title>
 <style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17212b;background:#f3f5f6}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17212b;background:#eef2f1}
 *{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{background:#145a50;color:white;padding:18px 16px 16px;position:sticky;top:0;z-index:2}
-h1{font-size:20px;margin:0 0 4px}header p{font-size:13px;margin:0;opacity:.9}
-main{max-width:760px;margin:auto;padding:14px}
-section{background:white;border-radius:14px;padding:16px;margin:0 0 12px;box-shadow:0 1px 4px #0000000d}
-h2{font-size:17px;margin:0 0 12px;color:#145a50}
-label{display:block;font-size:13px;font-weight:600;margin:10px 0 5px}
-input,textarea,select{width:100%;font:16px -apple-system,BlinkMacSystemFont,sans-serif;padding:11px;border:1px solid #cbd3d8;border-radius:9px;background:white;color:#17212b}
-textarea{min-height:72px;resize:vertical}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.checks{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
-.checks label{display:flex;align-items:center;gap:6px;margin:0;font-weight:400}
-.checks input{width:auto;min-height:auto}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{border:1px solid #9ba6ac;padding:5px;text-align:left}
-td input{padding:7px 4px;border:0;border-radius:0;font-size:13px;min-width:55px}
-th{background:#eef3f2;font-weight:600}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 24px}
-button{border:0;border-radius:11px;padding:14px 10px;font-size:15px;font-weight:700;background:#145a50;color:white}
-button.secondary{background:#e4eeec;color:#145a50}
-.hint{font-size:12px;color:#64727a;line-height:1.45}
-.signature{border:1px dashed #9ba6ac;border-radius:10px;touch-action:none;width:100%;height:120px;background:#fff}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.table-wrap{overflow-x:auto}table{min-width:680px}}
+header{background:#145a50;color:#fff;padding:17px 16px;position:sticky;top:0;z-index:5}
+h1{font-size:20px;margin:0 0 4px}header p{font-size:12px;margin:0;opacity:.9}
+main{max-width:850px;margin:auto;padding:14px}
+.panel{background:#fff;border-radius:14px;padding:15px;margin:0 0 12px;box-shadow:0 1px 4px #0001}
+h2{font-size:16px;color:#145a50;margin:0 0 12px}
+label.field{display:block;font-size:13px;font-weight:600;margin:9px 0 4px}
+input[type=text],input[type=tel],input[type=date],textarea,select{width:100%;font:16px -apple-system,sans-serif;padding:10px;border:1px solid #c8d2d0;border-radius:8px;background:#fff;color:#17212b}
+textarea{min-height:58px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.optionline{display:flex;flex-wrap:wrap;gap:12px;margin:5px 0 8px}
+.optionline label{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.optionline input{width:18px;height:18px;accent-color:#145a50}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:11px;min-width:720px}
+th,td{border:1px solid #899592;padding:3px;text-align:center}
+th{background:#edf3f1;font-weight:600}td input{width:100%;min-width:55px;border:0!important;border-radius:0!important;padding:7px 3px!important;font-size:12px!important;text-align:center}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 8px}
+button{border:0;border-radius:10px;padding:13px 16px;font-size:15px;font-weight:700;background:#145a50;color:white;cursor:pointer}
+button.light{background:#e0ece9;color:#145a50}
+.note{font-size:12px;color:#63716f;line-height:1.45}
+.sig{width:100%;height:110px;border:1px dashed #899592;border-radius:9px;touch-action:none;background:#fff;display:block}
+.sigtools{display:flex;justify-content:flex-end;margin-top:5px}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.btnrow button{flex:1}}
+/* Печатный бланк: одна страница A4, с расположением полей как в исходном акте */
+#printForm{display:none}
 @media print{
- @page{size:A4 portrait;margin:12mm}
- body{background:white}header,.actions,.hint,.screen-only{display:none!important}
- main{padding:0;max-width:none}section{box-shadow:none;border-radius:0;padding:7px 0;margin:0;border-bottom:1px solid #ddd;break-inside:avoid}
- h2{font-size:14px;margin-bottom:6px}label{font-size:10px;margin:5px 0 2px}
- input,textarea,select{font-size:11px;padding:4px;border:0;border-bottom:1px solid #555;border-radius:0}
- textarea{min-height:36px}.checks label{font-size:10px}
- table{font-size:9px}th,td{padding:3px}td input{font-size:9px;padding:2px}
- .signature{height:55px;border:1px solid #888}
+ @page{size:A4 portrait;margin:9mm}
+ html,body{background:#fff!important;margin:0!important;padding:0!important}
+ header,main,.screen-only{display:none!important}
+ #printForm{display:block!important;color:#111;font-family:"Times New Roman",serif;font-size:9.2pt;line-height:1.08}
+ .p-title{text-align:center;font-weight:bold;font-size:13pt;margin:0 0 7mm}
+ .p-row{display:flex;align-items:flex-end;gap:4px;margin:0 0 3mm;min-height:5mm}
+ .p-row .fill{border-bottom:1px solid #222;min-height:4mm;flex:1;padding:0 2px}
+ .p-label{white-space:nowrap}
+ .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+ .p-table{width:100%;border-collapse:collapse;font-size:7.2pt;margin:2mm 0 3mm}
+ .p-table th,.p-table td{border:1px solid #222;padding:2px;text-align:center;height:8mm}
+ .p-table th{font-weight:normal}
+ .p-check{white-space:nowrap}
+ .p-box{display:inline-block;width:10px;height:10px;border:1px solid #111;vertical-align:middle;margin:0 2px}
+ .p-yesno{margin:1.6mm 0;display:flex;align-items:flex-end;gap:4px;flex-wrap:wrap}
+ .p-line{border-bottom:1px solid #222;display:inline-block;min-width:25mm;min-height:4mm;flex:1}
+ .p-section{margin-top:2mm}
+ .p-sign{height:10mm;border-bottom:1px solid #222;flex:1}
+ .p-signrow{display:flex;align-items:flex-end;gap:4mm;margin-top:5mm}
+ .p-small{font-size:8pt}
 }
 </style>
 </head>
 <body>
-<header><h1>Акт обследования ОПУ</h1><p>Заполните поля, затем сформируйте PDF и отправьте его</p></header>
-<main>
-<section>
+<header class="screen-only"><h1>Акт обследования ОПУ</h1><p>Заполните поля и сформируйте PDF формата А4</p></header>
+<main class="screen-only">
+<section class="panel">
 <h2>Основные сведения</h2>
 <div class="grid">
-<div><label>Дата обследования</label><input id="date" type="date"></div>
-<div><label>Город</label><input value="г. Алматы"></div>
+<div><label class="field">Дата обследования</label><input id="date" type="date"></div>
+<div><label class="field">Город</label><input id="city" type="text" value="г. Алматы"></div>
 </div>
-<label>ФИО представителя ГКП «Алматы Су»</label><input>
-<label>Наименование (орган управления МЖД)</label><input>
-<label>Адрес объекта</label><input>
-<div class="grid"><div><label>№ договора</label><input></div><div><label>Подъезд</label><input></div></div>
-<label>ФИО хранителя ключей</label><input>
-<div class="grid"><div><label>№ телефона хранителя ключей</label><input type="tel"></div><div><label>Адрес хранителя ключей</label><input></div></div>
+<label class="field">ФИО представителя ГКП «Алматы Су»</label><input id="staff" type="text">
+<label class="field">Наименование: Орган Управления МЖД</label><input id="management" type="text">
+<label class="field">Адрес объекта</label><input id="address" type="text">
+<div class="grid"><div><label class="field">№ договора</label><input id="contract" type="text"></div><div><label class="field">Подъезд</label><input id="entrance" type="text"></div></div>
+<label class="field">ФИО хранителя ключей</label><input id="keykeeper" type="text">
+<div class="grid"><div><label class="field">№ телефона хранителя ключей</label><input id="phone" type="tel"></div><div><label class="field">Адрес хранителя ключей</label><input id="keyaddress" type="text"></div></div>
 </section>
-<section>
+<section class="panel">
 <h2>Сведения о приборах учёта</h2>
-<p class="hint">Заполните строки таблицы. При необходимости можно оставить пустые ячейки.</p>
-<div class="table-wrap"><table><thead><tr><th>Диапазон охвата квартир в доме</th><th>Марка ПУ</th><th>Ду, мм</th><th>Заводской №</th><th>Показания, м³</th><th>Год изготовления</th><th>№ пломбы на узле учёта</th><th>Класс точности</th></tr></thead>
-<tbody id="meters"><tr><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr><tr><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Диапазон охвата квартир в доме</th><th>Марка ПУ</th><th>Ду, мм</th><th>Заводской №</th><th>Показания, м³</th><th>Год изготовления</th><th>№ пломбы на узле учёта</th><th>Класс точности</th></tr></thead>
+<tbody id="meters"><tr><td><input aria-label="Диапазон квартир"></td><td><input aria-label="Марка ПУ"></td><td><input aria-label="Ду"></td><td><input aria-label="Заводской номер"></td><td><input aria-label="Показания"></td><td><input aria-label="Год изготовления"></td><td><input aria-label="Номер пломбы"></td><td><input aria-label="Класс точности"></td></tr><tr><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr></tbody></table></div>
 </section>
-<section>
+<section class="panel">
 <h2>Результаты обследования</h2>
-<label>Наличие пломбы/лейбла поверителя</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div>
-<div class="grid"><div><label>№ пломбы</label><input></div><div><label>Квартал/год поверки</label><input></div></div>
-<label>Тип ДСП</label><div class="checks"><label><input type="checkbox"> Модем</label></div><label>№ / техническое состояние</label><input>
-<label>Место установки ПУ</label><div class="checks"><label><input type="checkbox"> На врезке</label><label><input type="checkbox"> Промеж. колодец</label><label><input type="checkbox"> В подвале</label><label><input type="checkbox"> Другое</label></div><input placeholder="Укажите другое место (если применимо)">
-<label>Пространственное положение ПУ</label><div class="checks"><label><input type="checkbox"> Горизонтально</label><label><input type="checkbox"> Вертикально</label><label><input type="checkbox"> Наклонно</label></div>
-<label>Соблюдены прямые участки</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div>
-<label>Наличие обводной линии</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div>
-<div class="grid"><div><label>Ду</label><input></div><div><label>Техническое состояние / № пломбы</label><input></div></div>
-<label>Наличие З/А (задвижек, кранов) до ПУ</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div><label>Техническое состояние</label><input>
-<label>Наличие З/А после ПУ</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div><label>Техническое состояние</label><input>
-<label>Наличие фильтра тонкой очистки</label><div class="checks"><label><input type="checkbox"> Да</label><label><input type="checkbox"> Нет</label></div><label>Техническое состояние</label><input>
-<label>Состояние подвального помещения</label><textarea></textarea>
-<label>Наличие врезок после ОПУ на полив: кол-во / из них с ПУ</label><input>
-<label>На встроенные помещения: кол-во / из них с ПУ / договора субабонентов</label><input>
-<label>Общее техническое состояние труб</label><textarea rows="3"></textarea>
+<label class="field">Наличие пломбы/лейбла поверителя</label><div class="optionline"><label><input type="radio" name="seal" value="Да">Да</label><label><input type="radio" name="seal" value="Нет">Нет</label><label>№ <input id="sealno" type="text" style="width:120px"></label><label>Квартал/год поверки <input id="verify" type="text" style="width:130px"></label></div>
+<label class="field">Тип ДСП</label><div class="optionline"><label><input type="checkbox" id="modem">Модем</label></div>
+<div class="grid"><div><label class="field">№</label><input id="dspno" type="text"></div><div><label class="field">Техническое состояние</label><input id="dspstate" type="text"></div></div>
+<label class="field">Место установки ПУ</label><div class="optionline" id="place"><label><input type="radio" name="place" value="На врезке">На врезке</label><label><input type="radio" name="place" value="Промеж. колодец">Промеж. колодец</label><label><input type="radio" name="place" value="В подвале">В подвале</label><label><input type="radio" name="place" value="Другое">Другое</label></div><input id="placeother" type="text" placeholder="Другое (конкретно)">
+<label class="field">Пространственное положение ПУ</label><div class="optionline"><label><input type="radio" name="position" value="Горизонтально">Горизонтально</label><label><input type="radio" name="position" value="Вертикально">Вертикально</label><label><input type="radio" name="position" value="Наклонно">Наклонно</label></div>
+<label class="field">Соблюдены прямые участки</label><div class="optionline"><label><input type="radio" name="straight" value="Да">Да</label><label><input type="radio" name="straight" value="Нет">Нет</label></div>
+<label class="field">Наличие обводной линий</label><div class="optionline"><label><input type="radio" name="bypass" value="Да">Да</label><label><input type="radio" name="bypass" value="Нет">Нет</label></div>
+<div class="grid"><div><label class="field">Ду</label><input id="bypassdu" type="text"></div><div><label class="field">Тех. состояние / № пломбы</label><input id="bypassstate" type="text"></div></div>
+<label class="field">Наличие З/А (задвижек, кранов) до ПУ</label><div class="optionline"><label><input type="radio" name="valvebefore" value="Да">Да</label><label><input type="radio" name="valvebefore" value="Нет">Нет</label></div><label class="field">Техническое состояние</label><input id="valvebeforestate" type="text">
+<label class="field">Наличие З/А после ПУ</label><div class="optionline"><label><input type="radio" name="valveafter" value="Да">Да</label><label><input type="radio" name="valveafter" value="Нет">Нет</label></div><label class="field">Техническое состояние</label><input id="valveafterstate" type="text">
+<label class="field">Наличие фильтра тонкой очистки</label><div class="optionline"><label><input type="radio" name="filter" value="Да">Да</label><label><input type="radio" name="filter" value="Нет">Нет</label></div><label class="field">Техническое состояние</label><input id="filterstate" type="text">
+<label class="field">Состояние подвального помещения</label><textarea id="basement"></textarea>
+<div class="grid"><div><label class="field">Врезки после ОПУ на полив — количество</label><input id="wateringCount" type="text"></div><div><label class="field">Из них с ПУ</label><input id="wateringMeters" type="text"></div></div>
+<div class="grid"><div><label class="field">Встроенные помещения — количество</label><input id="commercialCount" type="text"></div><div><label class="field">Из них с ПУ</label><input id="commercialMeters" type="text"></div></div>
+<label class="field">Договора субабонентов</label><input id="subcontracts" type="text">
+<label class="field">Общее техническое состояние труб</label><textarea id="pipes" rows="2"></textarea>
 </section>
-<section>
+<section class="panel">
 <h2>Подписи</h2>
-<label>Подпись представителя ГКП «Алматы Су»</label><canvas class="signature" id="sig1"></canvas><button type="button" class="secondary screen-only" onclick="clearSig('sig1')">Очистить подпись</button>
-<label>Представитель потребителя (ФИО)</label><input>
-<label>Подпись представителя потребителя</label><canvas class="signature" id="sig2"></canvas><button type="button" class="secondary screen-only" onclick="clearSig('sig2')">Очистить подпись</button>
+<label class="field">Подпись представителя ГКП «Алматы Су»</label><canvas class="sig" id="sig1"></canvas><div class="sigtools"><button type="button" class="light" onclick="clearSig('sig1')">Очистить</button></div>
+<label class="field">Представитель потребителя (ФИО)</label><input id="consumer" type="text">
+<label class="field">Подпись представителя потребителя</label><canvas class="sig" id="sig2"></canvas><div class="sigtools"><button type="button" class="light" onclick="clearSig('sig2')">Очистить</button></div>
 </section>
-<div class="actions">
-<button onclick="window.print()">Сформировать PDF</button>
-<button class="secondary" onclick="shareAct()">Отправить / поделиться</button>
-</div>
-<p class="hint">Для PDF нажмите «Сформировать PDF», затем в окне печати iPhone откройте предварительный просмотр и сохраните документ в «Файлы». Для отправки используйте «Поделиться» и выберите WhatsApp. В этой версии данные не сохраняются после закрытия страницы.</p>
+<div class="btnrow"><button onclick="makePrint()">Сформировать PDF</button><button class="light" onclick="shareHint()">Отправить через WhatsApp</button><button class="light" onclick="clearForm()">Новый акт / очистить</button></div>
+<p class="note">Данные не сохраняются в приложении и не отправляются на сервер. Для получения PDF нажмите «Сформировать PDF», в окне печати выберите «Сохранить в Файлы». Затем откройте PDF и отправьте через меню «Поделиться» → WhatsApp.</p>
 </main>
+
+<div id="printForm">
+<div class="p-title">АКТ ОБСЛЕДОВАНИЯ ОПУ</div>
+<div class="p-row"><span>«</span><span class="fill" data-v="day"></span><span>»</span><span class="fill" data-v="monthyear"></span><span>г.</span><span class="fill" data-v="city"></span></div>
+<div class="p-row"><span class="p-label">ФИО представителя ГКП «Алматы Су»</span><span class="fill" data-v="staff"></span></div>
+<div class="p-row"><span class="p-label">Наименование: Орган Управления МЖД</span><span class="fill" data-v="management"></span></div>
+<div class="p-row"><span class="p-label">Адрес объекта</span><span class="fill" data-v="address"></span><span>№ договора</span><span class="fill" data-v="contract"></span></div>
+<div class="p-row"><span>ФИО хранителя ключей</span><span class="fill" data-v="keykeeper"></span><span>№ телефона хранителя ключей</span><span class="fill" data-v="phone"></span></div>
+<div class="p-row"><span>Адрес хранителя ключей</span><span class="fill" data-v="keyaddress"></span></div>
+<div class="p-row"><span>Подъезд</span><span class="fill" data-v="entrance"></span></div>
+<table class="p-table"><thead><tr><th>Диапазон охвата<br>квартир в доме</th><th>Марка ПУ</th><th>Ду,<br>мм</th><th>Заводской<br>№</th><th>Показания,<br>м³</th><th>Год<br>изготовления</th><th>№ пломбы на<br>узле учёта</th><th>Класс<br>точности</th></tr></thead><tbody id="printMeters"><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<div class="p-yesno">Наличие пломбы/лейбла поверителя <span class="p-check">да <span class="p-box" data-radio="seal" data-value="Да"></span> нет <span class="p-box" data-radio="seal" data-value="Нет"></span></span> № <span class="p-line" data-v="sealno"></span> квартал/год поверки <span class="p-line" data-v="verify"></span></div>
+<div class="p-yesno">Тип ДСП <span class="p-check">модем <span class="p-box" data-check="modem"></span></span> № <span class="p-line" data-v="dspno"></span> тех. состояние <span class="p-line" data-v="dspstate"></span></div>
+<div class="p-yesno">Место установки ПУ <span>на врезке <span class="p-box" data-radio="place" data-value="На врезке"></span> промеж. колодец <span class="p-box" data-radio="place" data-value="Промеж. колодец"></span> в подвале <span class="p-box" data-radio="place" data-value="В подвале"></span> другое <span class="p-box" data-radio="place" data-value="Другое"></span></span> <span class="p-line" data-v="placeother"></span></div>
+<div class="p-yesno">Пространственное положение ПУ <span>горизонтально <span class="p-box" data-radio="position" data-value="Горизонтально"></span> вертикально <span class="p-box" data-radio="position" data-value="Вертикально"></span> наклонно <span class="p-box" data-radio="position" data-value="Наклонно"></span></span></div>
+<div class="p-yesno">Соблюдены прямые участки <span>да <span class="p-box" data-radio="straight" data-value="Да"></span> нет <span class="p-box" data-radio="straight" data-value="Нет"></span></span></div>
+<div class="p-yesno">Наличие обводной линий <span>да <span class="p-box" data-radio="bypass" data-value="Да"></span> нет <span class="p-box" data-radio="bypass" data-value="Нет"></span></span> Ду <span class="p-line" data-v="bypassdu"></span> тех. состояние / № пломбы <span class="p-line" data-v="bypassstate"></span></div>
+<div class="p-yesno">Наличие З/А (задвижек, кранов) до ПУ <span>да <span class="p-box" data-radio="valvebefore" data-value="Да"></span> нет <span class="p-box" data-radio="valvebefore" data-value="Нет"></span></span> тех. состояние <span class="p-line" data-v="valvebeforestate"></span></div>
+<div class="p-yesno">после ПУ <span>да <span class="p-box" data-radio="valveafter" data-value="Да"></span> нет <span class="p-box" data-radio="valveafter" data-value="Нет"></span></span> тех. состояние <span class="p-line" data-v="valveafterstate"></span></div>
+<div class="p-yesno">Наличие фильтра тонкой очистки <span>да <span class="p-box" data-radio="filter" data-value="Да"></span> нет <span class="p-box" data-radio="filter" data-value="Нет"></span></span> техническое состояние <span class="p-line" data-v="filterstate"></span></div>
+<div class="p-yesno">Состояние подвального помещения <span class="p-line" data-v="basement"></span></div>
+<div class="p-yesno">Наличие врезок после ОПУ на полив кол-во <span class="p-line" data-v="wateringCount"></span> из них с ПУ <span class="p-line" data-v="wateringMeters"></span></div>
+<div class="p-yesno">на встроенные помещения кол-во <span class="p-line" data-v="commercialCount"></span> из них с ПУ <span class="p-line" data-v="commercialMeters"></span> договора субабонентов <span class="p-line" data-v="subcontracts"></span></div>
+<div class="p-section">Общее техническое состояние труб</div><div class="p-row"><span class="p-line" data-v="pipes"></span></div><div class="p-row"><span class="p-line"></span></div>
+<div class="p-signrow"><span>Подпись представителя ГКП «Алматы Су»</span><span class="p-sign" id="psig1"></span></div>
+<div class="p-signrow"><span>Представитель Потребителя</span><span class="p-sign" data-v="consumer"></span></div><div class="p-row"><span style="width:49%"></span><span class="p-sign" id="psig2"></span></div>
+</div>
+
 <script>
-document.getElementById('date').valueAsDate=new Date();
-function clearSig(id){const c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}
-function setupSig(c){const ctx=c.getContext('2d');function resize(){const r=c.getBoundingClientRect();const d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.scale(d,d);ctx.lineWidth=2;ctx.lineCap='round';ctx.strokeStyle='#17212b'}resize();let down=false;function pos(e){const r=c.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);let p=pos(e);ctx.beginPath();ctx.moveTo(...p)});c.addEventListener('pointermove',e=>{if(!down)return;ctx.lineTo(...pos(e));ctx.stroke()});['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>down=false))}
-setupSig(document.getElementById('sig1'));setupSig(document.getElementById('sig2'));
-async function shareAct(){if(navigator.share){try{await navigator.share({title:'Акт обследования ОПУ',text:'Заполненный акт обследования ОПУ'});return}catch(e){}}alert('Сначала сформируйте PDF через кнопку «Сформировать PDF», затем откройте файл и отправьте его через меню «Поделиться» в WhatsApp.')}
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
+const $=id=>document.getElementById(id);
+$('date').valueAsDate=new Date();
+function setupSig(c){let ctx=c.getContext('2d'),down=false;function resize(){let r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=2;ctx.lineCap='round';ctx.strokeStyle='#17212b'}resize();new ResizeObserver(resize).observe(c);function pos(e){let r=c.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...pos(e))});c.addEventListener('pointermove',e=>{if(down){ctx.lineTo(...pos(e));ctx.stroke()}});['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>down=false))}
+setupSig($('sig1'));setupSig($('sig2'));
+function clearSig(id){let c=$(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function selected(name){let x=document.querySelector('input[name="'+name+'"]:checked');return x?x.value:''}
+function val(id){return $(id)?.value||''}
+function setPrint(){document.querySelectorAll('#printForm [data-v]').forEach(e=>{let k=e.dataset.v,v=val(k);if(k==='day'||k==='monthyear')return;e.textContent=v});let d=val('date').split('-');document.querySelector('[data-v="day"]').textContent=d[2]||'';document.querySelector('[data-v="monthyear"]').textContent=d.length===3?d[1]+'.'+d[0]:'';document.querySelectorAll('[data-radio]').forEach(e=>{e.textContent=selected(e.dataset.radio)===e.dataset.value?'✓':''});document.querySelectorAll('[data-check]').forEach(e=>{e.textContent=$(e.dataset.check).checked?'✓':''});
+let rows=[...$('meters').rows];$('printMeters').innerHTML=rows.map(row=>'<tr>'+[...row.cells].map(td=>'<td>'+((td.querySelector('input')||{}).value||'')+'</td>').join('')+'</tr>').join('');
+['sig1','sig2'].forEach((id,i)=>{let c=$(id),target=$('psig'+(i+1));target.innerHTML='';if(c.toDataURL().length>1500){let img=document.createElement('img');img.src=c.toDataURL('image/png');img.style.maxHeight='9mm';img.style.maxWidth='55mm';target.appendChild(img)}})}
+function makePrint(){setPrint();window.print()}
+function shareHint(){alert('Сначала нажмите «Сформировать PDF». В окне печати сохраните PDF в приложение «Файлы». Откройте PDF → Поделиться → WhatsApp.')}
+function clearForm(){if(!confirm('Очистить все поля и подписи для нового акта?'))return;document.querySelectorAll('input[type=text],input[type=tel],textarea').forEach(e=>e.value='');document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(e=>e.checked=false);clearSig('sig1');clearSig('sig2');$('date').valueAsDate=new Date();$('city').value='г. Алматы'}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
 </script>
 </body></html>
